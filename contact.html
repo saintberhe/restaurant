@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve | Saint</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="index.html">Saint</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html" class="active">Reserve</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-hero">
+  <h1>Reserve a table</h1>
+  <p>Tell us when you would like to join us and we will confirm your booking.</p>
+</div>
+
+<section>
+  <div class="wrap split" style="align-items:start">
+
+    <div class="info">
+      <span class="eyebrow" style="color:var(--wine)">Find us</span>
+      <h2>Visit the restaurant</h2>
+      <p><strong>Address:</strong> 22 Adihawsi, mekelle, tigray</p>
+      <p><strong>Phone:</strong> +251980471468</p>
+      <p><strong>Email:</strong>sainthaman@gmail.com</p>
+      <h3 style="margin:28px 0 14px;font-size:1.8rem">Opening hours</h3>
+      <table>
+        <tr><th>Day</th><th>Hours</th></tr>
+        <tr><td>Monday - Thursday</td><td>5:00 am - 10:00 pm</td></tr>
+        <tr><td>Friday - Saturday</td><td>06:00 am - 11:00 pm</td></tr>
+        <tr><td>Sunday</td><td>06:00 am - 9:00 pm</td></tr>
+      </table>
+    </div>
+
+    <form action="#" method="post">
+      <h2>Book your table</h2>
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required>
+      <div class="row">
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div>
+          <label for="guests">Guests</label>
+          <select id="guests" name="guests">
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5 or more</option>
+          </select>
+        </div>
+      </div>
+      <label for="notes">Special requests</label>
+      <textarea id="notes" name="notes"></textarea>
+      <button class="btn" type="submit">Request booking</button>
+    </form>
+
+  </div>
+</section>
+
+<footer>
+  <p class="brand">Saint</p>
+  <p>&copy; 2019 Saint Restaurant. All rights reserved.</p>
+</footer>
+</body>
+</html>

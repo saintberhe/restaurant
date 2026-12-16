@@ -1,0 +1,409 @@
+/* ===== Saint Restaurant - style.css ===== */
+
+/* ------------------------------------------------------------
+   PHOTO SETTINGS
+   Each picture first looks in your images folder, then uses the online link.
+   ------------------------------------------------------------ */
+:root {
+  --img-hero:  url('images/hero.jpg'),  url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1800&q=70');
+  --img-steak: url('images/steak.jpg'), url('https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=1000&q=70');
+  --img-plate: url('images/plate.jpg'), url('https://images.unsplash.com/photo-1565895405139-e188df996e0b?auto=format&fit=crop&w=1000&q=70');
+  --img-chop:  url('images/chop.jpg'),  url('https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=1000&q=70');
+  --img-wine:  url('images/wine.jpg'),  url('https://images.unsplash.com/photo-1660380775592-5647075c8ea0?auto=format&fit=crop&w=1200&q=70');
+}
+
+/* ---------- Colours ---------- */
+:root {
+  --ink: #1b1412;
+  --ink-soft: #2a201c;
+  --wine: #7a1f2b;
+  --gold: #d9962b;
+  --gold-light: #efc27a;
+  --cream: #f8f2e7;
+  --sand: #ece1cd;
+  --text: #2d2420;
+  --muted: #6f625a;
+  --white: #ffffff;
+  --shadow: 0 16px 38px rgba(27, 20, 18, 0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', 'Segoe UI', Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 17px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+a { color: inherit; }
+
+/* ---------- Navigation ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--ink);
+  border-bottom: 2px solid var(--gold);
+}
+
+nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.9rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+nav ul { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; }
+
+nav ul a {
+  display: block;
+  padding: 8px 16px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #e8dccb;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav ul a:hover { color: var(--gold-light); }
+nav ul a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(20, 13, 11, 0.62), rgba(20, 13, 11, 0.78)),
+    var(--img-hero),
+    linear-gradient(135deg, #1b1412, #7a1f2b);
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-inner { max-width: 820px; padding: 60px 24px; }
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin: 0 14px;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero p { font-size: 1.2rem; color: #eadfd0; max-width: 32em; margin: 0 auto 34px; }
+.btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.page-hero {
+  padding: 96px 24px;
+  text-align: center;
+  color: var(--white);
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(122, 31, 43, 0.7), transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(217, 150, 43, 0.28), transparent 42%),
+    linear-gradient(135deg, #1b1412, #2a201c);
+}
+
+.page-hero h1 { color: var(--white); font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 600; }
+.page-hero p { max-width: 34em; margin: 14px auto 0; color: #e0d4c2; font-size: 1.15rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 15px 36px;
+  background: var(--gold);
+  color: var(--ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 2px solid var(--gold);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-3px); }
+
+.btn-outline { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.7); }
+.btn-outline:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
+
+/* ---------- Sections ---------- */
+section { padding: 96px 24px; }
+.alt { background: var(--sand); }
+.dark { background: var(--ink); color: #e8dccb; }
+.dark h2, .dark h3 { color: var(--white); }
+.wrap { max-width: 1150px; margin: auto; }
+.center { text-align: center; }
+
+.section-head { max-width: 38em; margin: 0 auto 54px; text-align: center; }
+.section-head h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 600; margin-top: 6px; }
+.section-head p { color: var(--muted); margin-top: 10px; font-size: 1.1rem; }
+.dark .section-head p { color: #c9bba8; }
+
+.section-head .eyebrow { color: var(--wine); }
+.dark .section-head .eyebrow { color: var(--gold); }
+
+/* ---------- Photo tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
+
+.tile {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--ink-soft);
+  box-shadow: var(--shadow);
+  transition: transform 0.35s;
+}
+
+.tile:hover { transform: translateY(-8px); }
+
+.tile .caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 70px 26px 26px;
+  color: var(--white);
+  background: linear-gradient(transparent, rgba(20, 13, 11, 0.92));
+}
+
+.tile h3 { color: var(--white); font-size: 1.9rem; font-weight: 600; }
+.tile p { color: #dccfbd; font-size: 0.98rem; }
+.tile .price { color: var(--gold-light); font-weight: 600; }
+
+.img-hero  { background-image: var(--img-hero), linear-gradient(135deg, #1b1412, #7a1f2b); }
+.img-steak { background-image: var(--img-steak), linear-gradient(135deg, #3a1d18, #7a1f2b); }
+.img-plate { background-image: var(--img-plate), linear-gradient(135deg, #2a201c, #d9962b); }
+.img-chop  { background-image: var(--img-chop), linear-gradient(135deg, #2a201c, #7a1f2b); }
+.img-wine  { background-image: var(--img-wine), linear-gradient(135deg, #7a1f2b, #d9962b); }
+
+.pos-left { background-position: left center; }
+.pos-right { background-position: right center; }
+.pos-top { background-position: center top; }
+
+/* ---------- Two-column layout ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.split h2 { font-size: clamp(2.3rem, 4.4vw, 3.4rem); font-weight: 600; margin: 6px 0 18px; }
+.split p { color: var(--muted); margin-bottom: 16px; }
+.split.reverse .photo-big { order: 2; }
+
+.photo-big {
+  height: 480px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow);
+  border: 10px solid var(--white);
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.7rem;
+  color: var(--wine);
+}
+
+/* ---------- Menu ---------- */
+.menu-section { max-width: 900px; margin: 0 auto 70px; }
+
+.menu-section h2 {
+  font-size: 2.8rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--wine);
+}
+
+.menu-section h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 2px;
+  background: var(--gold);
+  margin: 12px auto 0;
+}
+
+.dish { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
+.dish h4 { font-size: 1.6rem; font-weight: 700; white-space: nowrap; }
+.dish .dots { flex: 1; border-bottom: 2px dotted #b9a68f; transform: translateY(-5px); }
+.dish .price { font-weight: 600; font-size: 1.15rem; color: var(--wine); }
+.desc { color: var(--muted); font-size: 0.98rem; max-width: 38em; }
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border: 1px solid var(--gold);
+  color: #9a6411;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-family: 'Jost', sans-serif;
+  vertical-align: middle;
+}
+
+/* ---------- Quotes ---------- */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+
+.quote {
+  background: var(--ink-soft);
+  padding: 34px;
+  border-top: 3px solid var(--gold);
+}
+
+.quote p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-style: italic; color: var(--white); line-height: 1.4; }
+.quote span { display: block; margin-top: 16px; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.78rem; color: var(--gold); }
+
+/* ---------- Reservation band ---------- */
+.reserve {
+  text-align: center;
+  color: var(--white);
+  background-color: var(--wine);
+  background-image: radial-gradient(circle at 80% 20%, rgba(217, 150, 43, 0.35), transparent 45%);
+}
+
+.reserve h2 { color: var(--white); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; margin-bottom: 12px; }
+.reserve p { color: #f0dcd8; max-width: 32em; margin: 0 auto 28px; }
+
+/* ---------- Gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.gallery .tile { height: 320px; }
+
+/* ---------- Tables and info ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--white); box-shadow: var(--shadow); }
+th, td { padding: 15px 22px; text-align: left; }
+th { background: var(--ink); color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 500; }
+tr:nth-child(even) td { background: var(--cream); }
+td:first-child { font-weight: 600; }
+
+.info p { margin-bottom: 12px; color: var(--muted); }
+.info strong { color: var(--ink); }
+
+/* ---------- Reservation form ---------- */
+form {
+  background: var(--white);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--wine);
+}
+
+form h2 { font-size: 2.2rem; font-weight: 600; margin-bottom: 6px; }
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #cdbfa9;
+  background: var(--cream);
+  font: inherit;
+}
+
+input:focus, textarea:focus, select:focus { border-color: var(--wine); background: var(--white); }
+textarea { min-height: 120px; resize: vertical; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+form .btn { margin-top: 24px; }
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--ink);
+  color: #bfb09c;
+  text-align: center;
+  padding: 56px 24px;
+  border-top: 2px solid var(--gold);
+}
+
+footer p { max-width: 700px; margin: 6px auto; }
+footer .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 2rem; color: var(--gold); }
+
+.student {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 18px 38px;
+  border: 1px solid var(--gold);
+  color: var(--white);
+}
+
+.student p { margin: 4px 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 36px; }
+  .split.reverse .photo-big { order: 0; }
+  .photo-big { height: 340px; }
+  section { padding: 66px 20px; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  nav { justify-content: center; }
+  .dish h4 { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
